@@ -6,18 +6,38 @@ namespace Logika;
 /// </summary>
 public class PenilaiStandar : IPenilaiKeputusan
 {
+    private int _skorTetap;
+
+    public int SkorTetap
+    {
+        get => _skorTetap;
+        private set
+        {
+            if (value <= 0)
+                throw new ArgumentOutOfRangeException(nameof(SkorTetap), "Skor tetap harus lebih besar dari nol.");
+            _skorTetap = value;
+        }
+    }
+
+    public PenilaiStandar(int skorTetap = 100)
+    {
+        SkorTetap = skorTetap;
+    }
+
     public int HitungSkor(bool jawabanBenar, int sisaWaktuDetik)
     {
-        // TODO: Implementasi perhitungan skor standar
-        return jawabanBenar ? 100 : 0;
+        return jawabanBenar ? SkorTetap : 0;
     }
 
     public string AnalisisKelemahan(IReadOnlyDictionary<string, int> frekuensiSalahPerKonsep)
     {
-        // TODO: Implementasi ringkasan kelemahan standar
-        if (frekuensiSalahPerKonsep.Count == 0)
+        ArgumentNullException.ThrowIfNull(frekuensiSalahPerKonsep);
+
+        var daftarSalah = frekuensiSalahPerKonsep.Where(item => item.Value > 0).ToList();
+        if (daftarSalah.Count == 0)
             return "Semua sub-konsep Rantai Distribusi sudah dikuasai dengan baik!";
 
-        return $"Terdapat {frekuensiSalahPerKonsep.Count} sub-konsep yang masih perlu diulang.";
+        int totalKesalahan = daftarSalah.Sum(item => item.Value);
+        return $"Ringkasan Umum: Terdapat {daftarSalah.Count} sub-konsep dengan total {totalKesalahan} kesalahan yang perlu dipelajari ulang.";
     }
 }
