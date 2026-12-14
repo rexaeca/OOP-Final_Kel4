@@ -6,6 +6,11 @@ namespace Logika;
 /// </summary>
 public class DataProgresRusakException : Exception
 {
+    public DataProgresRusakException()
+        : base("Data progres pembelajaran rusak atau tidak valid.")
+    {
+    }
+
     public DataProgresRusakException(string pesan) : base(pesan)
     {
     }
