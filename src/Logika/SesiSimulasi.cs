@@ -59,8 +59,15 @@ public class SesiSimulasi : IDisposable
 
     public HasilEvaluasi ProsesJawaban(int indeksPilihan, int sisaWaktuDetik = 20)
     {
-        // TODO: Validasi indeksPilihan, hitung skor lewat _penilai, catat kelemahan bila salah, dan majukan tantangan
         var tantangan = TantanganAktif ?? throw new InvalidOperationException("Tidak ada tantangan aktif.");
+        if (indeksPilihan < 0 || indeksPilihan >= tantangan.DaftarOpsi.Count)
+        {
+            throw new ArgumentOutOfRangeException(
+                nameof(indeksPilihan),
+                indeksPilihan,
+                $"Indeks pilihan harus berada di antara 0 dan {tantangan.DaftarOpsi.Count - 1}.");
+        }
+
         bool benar = indeksPilihan == tantangan.IndeksJawabanBenar;
         int poin = _penilai.HitungSkor(benar, sisaWaktuDetik);
 
