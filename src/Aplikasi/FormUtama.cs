@@ -52,8 +52,7 @@ public class FormUtama : Form
         btnPetunjuk.Click += (_, _) =>
         {
             MessageBox.Show(
-                "Kelola penyaluran barang dari Produsen -> Distributor -> Konsumen.
-" +
+                "Kelola penyaluran barang dari Produsen -> Distributor -> Konsumen.\r\n" +
                 "Gunakan Kartu Skill saat anggaran atau stok menipis, lalu pelajari analisis kelemahan di akhir sesi!",
                 "Cara Bermain EcoRoute",
                 MessageBoxButtons.OK,
@@ -76,12 +75,45 @@ public class FormUtama : Form
         btn.Click += (_, _) =>
         {
             using var formSimulasi = new FormSimulasi(level, _penyimpanan);
+            formSimulasi.ProgresLevelSelesai += (skorAkhir, frekuensiSalah) =>
+                SimpanProgresLevel(level, skorAkhir, frekuensiSalah);
             Hide();
             formSimulasi.ShowDialog();
             Show();
             MuatTampilanProgres();
         };
         return btn;
+    }
+
+    private void SimpanProgresLevel(
+        int level,
+        int skorAkhir,
+        IReadOnlyDictionary<string, int> frekuensiSalah)
+    {
+        try
+        {
+            DataProgresDto data;
+            try
+            {
+                data = _manajerProgres.MuatProgres();
+            }
+            catch (DataProgresRusakException)
+            {
+                data = new DataProgresDto();
+            }
+
+            foreach (var (konsep, jumlah) in frekuensiSalah)
+                data.RiwayatKelemahan[konsep] = data.RiwayatKelemahan.GetValueOrDefault(konsep) + jumlah;
+
+            _manajerProgres.SimpanProgres(
+                Math.Max(data.LevelTertinggi, level),
+                Math.Max(data.SkorTerbaik, skorAkhir),
+                data.RiwayatKelemahan);
+        }
+        catch (DataProgresRusakException ex)
+        {
+            MessageBox.Show(ex.Message, "Progres tidak tersimpan", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+        }
     }
 
     private void MuatTampilanProgres()

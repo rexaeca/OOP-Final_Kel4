@@ -22,8 +22,7 @@ public class FormHasil : Form
 
         var lblDiagnosis = new Label
         {
-            Text = $"Diagnosis Kelemahan Otomatis:
-{analisisKelemahan}",
+            Text = $"Diagnosis Kelemahan Otomatis:\r\n{analisisKelemahan}",
             Font = new Font("Segoe UI", 14),
             Size = new Size(760, 180),
             Location = new Point(40, 110)
