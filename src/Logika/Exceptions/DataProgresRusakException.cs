@@ -2,7 +2,6 @@ namespace Logika;
 
 /// <summary>
 /// Exception kustom (K5) ketika berkas atau data progres yang dimuat dari penyimpanan rusak/tidak valid.
-/// Penanggung jawab: Rexa Matutu Harsaputra
 /// </summary>
 public class DataProgresRusakException : Exception
 {

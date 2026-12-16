@@ -2,7 +2,6 @@ namespace Logika;
 
 /// <summary>
 /// Kelas induk abstrak (K2, K3, K4) untuk Kartu Skill strategis dalam simulasi.
-/// Penanggung jawab: Rexa Matutu Harsaputra
 /// </summary>
 public abstract class KartuSkill
 {
